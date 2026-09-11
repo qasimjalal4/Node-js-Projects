@@ -1,4 +1,5 @@
 import { jobs, applications } from "../data/data";
+import { asyncHandler } from "../middlewares/asyncHandler";
 import { 
         getApplications as getApplicationsService,
         getApplicationById as getApplicationByIdService,
@@ -24,12 +25,12 @@ export const getApplications = (req,res) => {
 
 
 
-export const getApplicationById = (req,res) => {
+export const getApplicationById = asyncHandler(async (req,res) => {
 
   const id = Number(req.params.id)
 
  
-   try {
+   
 
     const application =  getApplicationByIdService(id)
 
@@ -38,23 +39,19 @@ export const getApplicationById = (req,res) => {
       data: application
     })
 
-   } catch(error) {
-    
-     next(error)
-   }
 
-}
+})
 
 
 
 
 
-export const createApplication = (req, res) => {
+export const createApplication = asyncHandler(async (req, res) => {
 
   const { jobId, applicantName } = req.body
 
    
-   try {
+   
 
     const applications = createApplicationService(jobId,applicantName)
 
@@ -63,18 +60,14 @@ export const createApplication = (req, res) => {
       message: 'Applied successfully'
     })
 
-   } catch(error) {
-
-    next(error)
-   }
-
-}
+   
+})
 
 
 
 
 
-export const updateApplication = (req, res) => {
+export const updateApplication = asyncHandler(async (req, res) => {
   const id = Number(req.params.id)
 
   const application = applications.find(
@@ -114,15 +107,15 @@ export const updateApplication = (req, res) => {
     success: true,
     data: application
   })
-}
+})
 
 
 
 
-export const deleteApplication = (req, res) => {
+export const deleteApplication = asyncHandler(async (req, res) => {
   const id = Number(req.params.id)
 
-  try {
+  
 
     const applications = deleteApplicationService(id)
 
@@ -132,10 +125,7 @@ export const deleteApplication = (req, res) => {
   })
 
 
-  } catch(error) {
 
-    next(error)
-  }
-}
+})
 
   

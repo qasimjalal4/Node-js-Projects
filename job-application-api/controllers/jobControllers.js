@@ -1,4 +1,5 @@
 import { jobs } from "../data/data";
+import { asyncHandler } from "../middlewares/asyncHandler";
 import { getJobs as getJobsService,
          getJobById as getJobByIdService,
          createJob as createJobService,
@@ -22,11 +23,10 @@ export const getJobs =  (req,res) => {
 
 
 
-export const getJobById = (req,res) => {
+export const getJobById = asyncHandler(async (req,res) => {
 
   const id = Number(req.params.id)
 
-  try {
 
     const job = getJobByIdService(id)
 
@@ -35,20 +35,16 @@ export const getJobById = (req,res) => {
       success: true,
       data: job
     })
-
-  } catch(error) {
     
-    next(error)
-  }
-}
+  })
+  
 
 
 
-export const createJob = (req, res) => {
+export const createJob = asyncHandler(async (req, res) => {
 
   const { company, position, available } = req.body
 
-  try {
    
     const jobs = createJobService(company,position,available)
 
@@ -56,18 +52,14 @@ export const createJob = (req, res) => {
       success: true,
       data: jobs
     })
-
-  } catch(error) {
-
-    next(error)
-  }  
-}
+  
+})
 
 
 
 
 
-export const updateJob  = (req, res) => {
+export const updateJob  = asyncHandler(async (req, res) => {
 
   const id = Number(req.params.id)
 
@@ -75,32 +67,23 @@ export const updateJob  = (req, res) => {
 
   const { company, position, available} = req.body
 
- 
-  try {
 
-    const job = updateJobService(id, company, position, available)
+    const update_job = updateJobService(id, company, position, available)
 
     res.status(200).json({
       success: true,
-      data: job
+      data: updateJob
     })
 
-  } catch(error) {
-
-    next(error)
-  }
-
-}
+})
 
 
 
 
-export const deleteJob = (req,res) => {
+export const deleteJob = asyncHandler(async (req,res) => {
 
   const id = Number(req.params.id)
 
-  
-  try {
     
     const jobs = deleteJobService(id)
 
@@ -109,10 +92,7 @@ export const deleteJob = (req,res) => {
       data: jobs
     })
 
-  } catch(error) {
-
-    next(error)
-  }
+})
 
 
  
@@ -140,4 +120,3 @@ export const deleteJob = (req,res) => {
 
 
   */
-}
