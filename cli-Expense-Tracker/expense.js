@@ -57,7 +57,7 @@ export async function deleteExpense(filePath,id) {
     const expenseExists = expenses.some(expense => expense.id === id)
 
     if(!expenseExists) {
-      console.log(`Expense with id ${expense.id} doesnt exist!`)
+      console.log(`Expense with id ${expenses.id} doesnt exist!`)
       return
     }
 
